@@ -10,6 +10,11 @@ public static class Csv2Json
         var fieldNames = CreateFieldNames(firstLine, options);
         var result = new StringBuilder("[");
 
+        if (options.ContainsHeader)
+        {
+            firstLine = null;
+        }
+
         while (!reader.EndOfStream)
         {
             var lineValues = firstLine?.Split(options.SplitChar) ??
@@ -59,7 +64,7 @@ public static class Csv2Json
     private static string[] CreateFieldNames(string firstLine, Options options)
     {
         if (options.ContainsHeader && options.UseAvailableHeader)
-            return firstLine.Split(options.SplitChar).Select(n => n.Replace(" ", string.Empty)).ToArray();
+            return firstLine.Split(options.SplitChar).Select(n => n.Replace(" ", string.Empty).Trim('"')).ToArray();
         return firstLine.Split(options.SplitChar).Select((n, idx) => options.FieldPrefixIfNoHeader + idx).ToArray();
     }
 
@@ -71,7 +76,7 @@ public static class Csv2Json
             result.Append("\"");
             result.Append(headers[y]);
             result.Append("\":\"");
-            result.Append(lineValues[y].Trim());
+            result.Append(lineValues[y].Trim('"').Trim());
             result.Append("\"");
             if (y < lineValues.Length - 1) result.Append(",");
         }

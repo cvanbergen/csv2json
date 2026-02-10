@@ -1,6 +1,6 @@
 ID,Name,Phone Number,Email
-1,John Doe,+1-555-123-4567,johndoe@example.com
-2,Jane Smith,+1-555-234-5678,janesmith@example.com
+1,"John Doe",+1-555-123-4567,johndoe@example.com
+2,"Jane Smith",+1-555-234-5678,janesmith@example.com
 3,Bob Johnson,+1-555-345-6789,bobjohnson@example.com
 4,Alice Williams,+1-555-456-7890,alicewilliams@example.noreply.com
 5,Charlie Brown,+1-555-567-8901,charliebrown@samplemail.com
