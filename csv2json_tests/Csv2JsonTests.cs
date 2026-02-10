@@ -11,9 +11,8 @@ public class Csv2JsonTests
         var expectedResult = "[]";
         var actual = Csv2Json.ToJson(sample, new Csv2Json.Options());
 
-        Assert.Equal(actual, expectedResult);
+        Assert.Equal(expectedResult, actual);
     }
-
 
     [Fact]
     public void TestWithHeaders()
@@ -23,7 +22,7 @@ public class Csv2JsonTests
             "[{\"Name\":\"Chris\",\"account\":\"123\",\"email\":\"chris@none.ut\"},{\"Name\":\"Andrew\",\"account\":\"5245\",\"email\":\"andrew@none.ut\"}]";
         var actual = Csv2Json.ToJson(sample, new Csv2Json.Options());
 
-        Assert.Equal(actual, expectedResult);
+        Assert.Equal(expectedResult, actual);
     }
 
     [Fact]
@@ -34,7 +33,7 @@ public class Csv2JsonTests
             "[{\"item0\":\"Chris\",\"item1\":\"123\",\"item2\":\"chris@none.ut\"},{\"item0\":\"Andrew\",\"item1\":\"5245\",\"item2\":\"andrew@none.ut\"}]";
         var actual = Csv2Json.ToJson(sample, new Csv2Json.Options { ContainsHeader = false });
 
-        Assert.Equal(actual, expectedResult);
+        Assert.Equal(expectedResult, actual);
     }
 
     [Fact]
